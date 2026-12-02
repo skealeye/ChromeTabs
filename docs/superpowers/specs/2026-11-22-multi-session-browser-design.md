@@ -27,16 +27,18 @@ session**, all inside one window, where you can watch them all at once or switch
 The user picked Electron.
 
 ## Design
-- **Top bar:** URL field, count (1–100, default 20), **Open**, **Reload all**, **Close all**, Grid/Tabs toggle.
-  - *My call:* Open replaces the current set rather than adding to it.
+- **Top bar:** URL field, count (default 20), **Open**, **+ Add**, **Reload all**, **Close all**, Grid/Tabs toggle.
+  - Open replaces the current set. + Add keeps the current sessions and appends the count (v0.2.3).
+  - The bar is one fixed-height row, so changing labels never reflows the panes (that would move click regions).
   - *My call:* "https://" is added if missing.
 - **Isolation:** each instance gets a unique non-`persist:` partition, which is in-memory and discarded on exit.
   - *My call:* the user agent is a normal Chrome UA with the Electron token removed, so sites treat instances as Chrome.
-- **Each pane:** a small header with its number, back, reload, current URL, and maximize (jumps to that pane in Tabs view).
+- **Each pane:** a small header with its number, back, reload, current URL, maximize (jumps to that pane in Tabs view), and × to close it.
+  - Closing one session: ×, middle-click its tab, or Ctrl+W (v0.2.3). Numbers keep counting up after closes, so they never repeat within an Open.
 - **Grid pages:** the grid shows at most 25 panes per page (5x5). More panes go onto further pages, with a `◀ Page 2/4 ▶` control and PgUp/PgDn.
   - Panes on other pages stay loaded and keep running; switching pages never reloads them.
-  - *My call:* the count max is 100. Each pane is a live browser, roughly 100–200 MB RAM, so 100 panes is heavy.
-- **Tabs view:** Ctrl+1..9 and Ctrl+Tab cycle through panes.
+  - No hard cap on the count (v0.2.1). Each pane is a live browser, roughly 100–200 MB RAM, so going over 100 sessions in total (via Open or Add) asks for confirmation and shows the estimated RAM.
+- **Tabs view:** Ctrl+1..9 and Ctrl+Tab cycle through panes. Left/Right arrows step to the next/previous session with wrap-around (v0.2.4), except while typing in a field, when the page already handled the key, or with a modifier held.
 - **Version** shown in the window title, starting at v0.1.0.
 - `open_guest_tabs.py` is left in place.
 
@@ -45,6 +47,7 @@ The user picked Electron.
 - **Alert:** the pane header turns red and gets a badge, and the top bar shows "N need attention".
 - **Pages:** a page with a captcha shows a red dot on the page control.
 - **Jump:** F2 opens the next pane (on any page) that needs attention, full-size in Tabs view. The flag clears when the challenge disappears.
+- **Auto-advance:** when the captcha on screen is solved, the app moves straight to the next session with a captcha, if any (v0.2.2).
 - **Notify:** a short sound and a taskbar flash when a new challenge appears, while the app is unfocused or the pane is hidden.
 - **Fewer triggers:** Reload all staggers reloads (*my call:* about 150–400 ms random spacing), and panes use a normal Chrome UA.
 
