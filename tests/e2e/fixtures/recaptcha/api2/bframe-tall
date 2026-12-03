@@ -1,0 +1,6 @@
+<!doctype html><html><body style="margin:0;background:#eee">
+<!-- Like reCAPTCHA's small-viewport challenge: content taller than the 480px iframe it's put in. -->
+<div id="payload" style="height:480px">fake challenge</div>
+<p id="error" hidden style="margin:0;height:22px">Please select all matching images.</p>
+<button id="verify" style="display:block;height:42px;margin:4px 0 13px">Verify</button>
+</body></html>

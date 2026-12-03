@@ -1,0 +1,22 @@
+<!doctype html><html><body style="margin:0">
+<!-- Mimics reCAPTCHA's small-viewport challenge: a fixed scroll box sized to the viewport when it opens. -->
+<button id="show" onclick="openChallenge()">show</button>
+<script>
+// The challenge's own document (same origin here, unlike the real one).
+const doc = () => document.querySelector('#box iframe').contentDocument;
+// An error line appears inside the challenge, without reCAPTCHA resizing the iframe.
+function showError() { doc().getElementById('error').hidden = false; }
+// A new round: reCAPTCHA writes its own (too short) height again, content back to normal.
+function newRound() { doc().getElementById('error').hidden = true; document.querySelector('#box iframe').style.height = '480px'; }
+function verifyFits() { const f = document.querySelector('#box iframe'); return doc().getElementById('verify').getBoundingClientRect().bottom <= f.clientHeight; }
+</script>
+<script>
+function openChallenge() {
+  const box = document.createElement('div');
+  box.id = 'box';
+  box.style.cssText = `margin:0 auto;top:0;left:0;right:0;position:fixed;border:1px solid #ccc;z-index:2000000000;background:#fff;overflow-y:auto;width:${Math.min(300, innerWidth)}px;height:${Math.min(480, innerHeight)}px`;
+  box.innerHTML = '<iframe title="recaptcha challenge expires in two minutes" src="/recaptcha/api2/bframe-tall?k=test" style="width:300px;height:480px;border:0"></iframe>';
+  document.body.append(box);
+}
+</script>
+</body></html>

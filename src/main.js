@@ -124,6 +124,19 @@ ipcMain.on('get-info', (e) => {
     panePreload: pathToFileURL(PANE_PRELOAD).href,
   };
 });
+// A pane asks how tall its reCAPTCHA challenge's content is (see refitChallenge in
+// pane-preload.js). Read-only: one property of the challenge frame, no input.
+ipcMain.handle('challenge-height', async (e, src) => {
+  if (e.sender.getType() !== 'webview') return null;
+  const isChallenge = (f) => /recaptcha/i.test(f.url) && /bframe/i.test(f.url);
+  const frames = e.sender.mainFrame.framesInSubtree.filter(isChallenge);
+  const frame = frames.find((f) => f.url === src) || frames[0];
+  if (!frame) return null;
+  try {
+    const h = await frame.executeJavaScript('document.documentElement.scrollHeight');
+    return Number.isFinite(h) ? h : null;
+  } catch { return null; } // frame navigated or went away
+});
 ipcMain.on('assist-state', (_e, on) => { assisting = Boolean(on); });
 ipcMain.on('flash-frame', () => {
   if (win && !win.isFocused()) win.flashFrame(true);
