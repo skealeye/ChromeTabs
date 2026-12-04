@@ -81,6 +81,9 @@ test('clicking into a flagged session clears it', async () => {
   await page.waitForFunction(() => window.CT.panes[1].through);
   await page.click('#view-grid'); // both visible; flag still set
   assert.ok(await page.evaluate(() => window.CT.panes[1].through));
+  // Pane 1 was hidden in Tabs view. Until its page draws a frame after being shown, a click
+  // on it reaches only the <webview> element, never the page, so no 'touch' is sent.
+  await inPane(page, 1, 'new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
   const b = await page.evaluate(() => { const r = window.CT.panes[1].webview.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
   await page.mouse.click(b.x, b.y);
   await page.waitForFunction(() => !window.CT.panes[1].through, null, { timeout: 2000 });
