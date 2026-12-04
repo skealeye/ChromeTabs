@@ -4,9 +4,14 @@ Opens many browser sessions of one web address inside a single window. Each sess
 cookies, logins and storage, so a site sees them as separate visitors. Sessions are temporary and
 disappear when you close the app.
 
+## Requirements
+
+- Windows 10 or 11 (the launcher is a `.bat`; the app itself is Electron and may run elsewhere, untested)
+- [Node.js](https://nodejs.org) 22 or newer
+
 ## Run
 
-Double-click **ChromeTabs.bat**. The first run installs dependencies. Or from a terminal:
+Clone or download this repo, then double-click **ChromeTabs.bat**. The first run installs dependencies. Or from a terminal:
 
 ```
 npm install
@@ -95,4 +100,9 @@ npm test       # unit tests
 npm run e2e    # launches the real app against local test pages
 ```
 
-`open_guest_tabs.py` is the old script this app replaces. It still works, but all its tabs share one Guest session.
+`open_guest_tabs.py` is the old script this app replaces. It still works (`python open_guest_tabs.py 20 https://example.com`), but all its tabs share one Guest session.
+
+## License
+
+[MIT](LICENSE)
+

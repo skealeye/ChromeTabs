@@ -2,6 +2,11 @@
   "name": "chrometabs",
   "version": "0.2.6",
   "description": "Open many isolated browser sessions of one URL in a single window",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skealeye/ChromeTabs.git"
+  },
   "main": "src/main.js",
   "private": true,
   "scripts": {
