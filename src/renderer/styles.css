@@ -60,8 +60,12 @@ input:focus { outline: none; border-color: var(--accent); }
   background: transparent; border-color: transparent; }
 .pane-head .icon:hover { border-color: var(--line); }
 .pane-head .icon.close:hover { background: var(--alert); color: #fff; }
-.pane-head .url { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  color: var(--dim); font-size: 11px; }
+.pane-head .url { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--dim); font-size: 11px; font-family: inherit; height: 18px; padding: 0 4px;
+  background: transparent; border: 1px solid transparent; border-radius: 3px; outline: none; }
+.pane-head .url:hover { border-color: var(--line); }
+.pane-head .url:focus { background: var(--bg); color: var(--text); border-color: var(--accent); }
+.pane-head .url.bad { border-color: var(--alert); }
 .pane.attention .pane-head .url { color: #fff; }
 .pane webview { flex: 1; width: 100%; border: 0; }
 

@@ -17,6 +17,9 @@ Enter an address and how many sessions you want, then press **Open**. Pressing O
 replaces the current set with fresh sessions. To keep the ones you have and add more, press **+ Add**
 instead: with 20 open and 20 in the box, Add gives you 40. Going over 100 sessions asks you to confirm first.
 
+To send one session somewhere else, click the address in its header, type a new one and press Enter
+(Esc cancels). Only that session moves.
+
 To close one session, press its **×**, middle-click its number in the Tabs strip, or press Ctrl+W.
 **Close all** closes everything.
 

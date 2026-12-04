@@ -31,7 +31,12 @@
     back.title = 'Back';
     const reload = el('button', 'icon', '⟳');
     reload.title = 'Reload';
-    const urlText = el('span', 'url', url);
+    // Address box: shows the current URL; click it, type, Enter to force this session there.
+    const urlText = el('input', 'url');
+    urlText.type = 'text';
+    urlText.spellcheck = false;
+    urlText.value = url;
+    urlText.title = 'Click to type an address for this session, then Enter (Esc cancels)';
     const max = el('button', 'icon max', '⤢');
     max.title = 'Maximize';
     const close = el('button', 'icon close', '×');
@@ -47,7 +52,21 @@
 
     const pane = { el: root, webview, n, partition, ready: false, attention: false, through: false, baseUrl: null, regions: [], assisting: false, urlText, max };
     webview.addEventListener('dom-ready', () => { pane.ready = true; });
-    const onNav = (e) => { urlText.textContent = e.url; urlText.title = e.url; };
+    const onNav = (e) => { if (document.activeElement !== urlText) urlText.value = e.url; };
+    const shownUrl = () => { try { return webview.getURL() || url; } catch { return url; } };
+    urlText.addEventListener('focus', () => urlText.select());
+    urlText.addEventListener('blur', () => { urlText.classList.remove('bad'); urlText.value = shownUrl(); });
+    urlText.addEventListener('keydown', (e) => {
+      e.stopPropagation(); // typing here never triggers app hotkeys
+      if (e.key === 'Escape') { urlText.value = shownUrl(); webview.focus(); return; }
+      if (e.key !== 'Enter') return;
+      const target = normalizeUrl(urlText.value);
+      if (!target) { urlText.classList.add('bad'); return; }
+      urlText.classList.remove('bad');
+      urlText.value = target;
+      webview.loadURL(target).catch(() => { /* aborted by a redirect, or blocked */ });
+      webview.focus();
+    });
     webview.addEventListener('did-navigate', onNav);
     webview.addEventListener('did-navigate-in-page', (e) => { if (e.isMainFrame) onNav(e); });
     back.addEventListener('click', () => { if (webview.canGoBack()) webview.goBack(); });

@@ -96,3 +96,24 @@ test('in Tabs view, Left/Right arrows step through sessions with wrap-around', a
   await page.keyboard.press('ArrowRight');
   assert.strictEqual(await cur(), 0);
 });
+
+test('typing an address in one session header sends only that session there', async () => {
+  await openPanes(page, `${srv.base}/session.html`, 3);
+  const box = page.locator('.pane').nth(1).locator('input.url');
+  await box.click();
+  await box.fill(`${srv.base}/next.html`);
+  await box.press('Enter');
+  await page.waitForFunction(() => window.CT.panes[1].webview.getURL().includes('next.html'), null, { timeout: 10000 });
+  const urls = await page.evaluate(() => window.CT.panes.map((p) => p.webview.getURL()));
+  assert.ok(urls[0].includes('session.html') && urls[2].includes('session.html'), 'others untouched');
+  assert.ok((await box.inputValue()).includes('next.html'));
+
+  // Bad input is flagged and goes nowhere; Esc restores the real address.
+  await box.click();
+  await box.fill('not a url');
+  await box.press('Enter');
+  assert.ok(await box.evaluate((e) => e.classList.contains('bad')));
+  await box.press('Escape');
+  assert.ok((await box.inputValue()).includes('next.html'));
+  assert.ok(await page.evaluate(() => window.CT.panes[1].webview.getURL().includes('next.html')));
+});
