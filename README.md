@@ -100,8 +100,6 @@ npm test       # unit tests
 npm run e2e    # launches the real app against local test pages
 ```
 
-`open_guest_tabs.py` is the old script this app replaces. It still works (`python open_guest_tabs.py 20 https://example.com`), but all its tabs share one Guest session.
-
 ## License
 
 [MIT](LICENSE)
