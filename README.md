@@ -7,11 +7,18 @@ disappear when you close the app.
 ## Requirements
 
 - Windows 10 or 11 (the launcher is a `.bat`; the app itself is Electron and may run elsewhere, untested)
-- [Node.js](https://nodejs.org) 22 or newer
+- [Node.js](https://nodejs.org) 18 or newer to run the app (22 or newer to run the tests).
+  `ChromeTabs.bat` offers to install it for you if it's missing.
 
 ## Run
 
-Clone or download this repo, then double-click **ChromeTabs.bat**. The first run installs dependencies. Or from a terminal:
+1. On GitHub, click **Code → Download ZIP** and **extract** it (running the `.bat` from inside the zip won't work).
+2. Double-click **ChromeTabs.bat**. If Windows says it protected your PC, click **More info → Run anyway**.
+3. If Node.js isn't installed, it asks to install it (via `winget`). Say **Y**, then run `ChromeTabs.bat`
+   again once it finishes. Without `winget` it opens the Node.js download page instead.
+4. The first run downloads the app's dependencies (about a minute). Later runs start straight away.
+
+Or from a terminal:
 
 ```
 npm install

@@ -1,6 +1,6 @@
 {
   "name": "chrometabs",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "Open many isolated browser sessions of one URL in a single window",
   "license": "MIT",
   "repository": {
