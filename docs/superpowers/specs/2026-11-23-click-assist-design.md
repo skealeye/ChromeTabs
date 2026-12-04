@@ -15,7 +15,7 @@ that repetitive clicking at a human pace while the user is present. The user doe
 ## Non-goals / limits (kept so this is a stand-in for a hand, not a bot)
 - One session at a time: the session the regions were drawn on. Never across all sessions at once.
 - Clicks only inside the drawn regions. No form filling, no checkout automation, no captcha interaction.
-- **Interval floor of 150 ms** (the user's normal setting is 150–200 ms, within fast human clicking), default 200 ms.
+- **Interval floor of 25 ms** (was 150 ms until v0.2.7; lowered at the user's request, no upper limit), default 200 ms.
   Jitter only adds time: each gap is a random value between ms and ms×1.2. Each click hits a random point inside the region.
 - Safety stop after 10 minutes, or on F4/Esc/Stop/Close all/Open.
 
@@ -32,7 +32,7 @@ that repetitive clicking at a human pace while the user is present. The user doe
   - **Draw region** (F3): enters draw mode on the current session; drag to make a box; Esc cancels.
   - **Clear regions** (removes all regions on the current session).
   - **Auto-click ▶ / ■** (F4): toggles; disabled until the current session has a region.
-  - **ms** number input: interval, 150–5000, default 200, clamped. Changes apply while running.
+  - **ms** number input: interval, 25 or more, default 200, clamped. Changes apply while running.
   - A status text such as "Assisting #7 · 342 clicks · 1:12".
 - Regions are drawn as dashed outlines over that session and stored relative to the webview (CSS px).
   Outlines never block the page's own clicks. A 4th region replaces the oldest.

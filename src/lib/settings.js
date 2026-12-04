@@ -1,6 +1,6 @@
 (function (root) {
   const DEFAULT_SETTINGS = Object.freeze({ clickIntervalMs: 200, jitterPercent: 20, maxRunMinutes: 10 });
-  const LIMITS = { clickIntervalMs: [150, 5000], jitterPercent: [0, 50], maxRunMinutes: [1, 60] };
+  const LIMITS = { clickIntervalMs: [25, 2147483647], jitterPercent: [0, 50], maxRunMinutes: [1, 60] };
 
   function normalizeSettings(obj) {
     const src = obj && typeof obj === 'object' ? obj : {};

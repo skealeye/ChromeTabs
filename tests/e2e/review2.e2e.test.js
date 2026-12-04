@@ -15,7 +15,7 @@ after(async () => {
 const running = () => page.evaluate(() => window.CT.assist.running());
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-test('spamming start/stop never clicks faster than 150 ms', async () => {
+test('spamming start/stop never clicks faster than the chosen interval', async () => {
   await openPanes(page, `${srv.base}/clicker.html`, 1);
   await page.click('#view-tabs');
   await page.fill('#assist-ms', '150');

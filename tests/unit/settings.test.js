@@ -9,7 +9,7 @@ test('defaults', () => {
 });
 
 test('clamps', () => {
-  assert.deepStrictEqual(normalizeSettings({ clickIntervalMs: 50 }), { ...DEFAULT_SETTINGS, clickIntervalMs: 150 });
+  assert.deepStrictEqual(normalizeSettings({ clickIntervalMs: 10 }), { ...DEFAULT_SETTINGS, clickIntervalMs: 25 });
   assert.strictEqual(normalizeSettings({ jitterPercent: 90 }).jitterPercent, 50);
   assert.strictEqual(normalizeSettings({ jitterPercent: -5 }).jitterPercent, 0);
   assert.strictEqual(normalizeSettings({ maxRunMinutes: 0 }).maxRunMinutes, 1);

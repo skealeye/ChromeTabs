@@ -3,14 +3,14 @@ const assert = require('node:assert');
 const { clampInterval, nextDelay, randomPoint, isThrough, MIN_MS, DEFAULT_MS, MAX_REGIONS, MAX_RUN_MS } = require('../../src/lib/clicker');
 
 test('constants', () => {
-  assert.deepStrictEqual([MIN_MS, DEFAULT_MS, MAX_REGIONS, MAX_RUN_MS], [150, 200, 3, 600000]);
+  assert.deepStrictEqual([MIN_MS, DEFAULT_MS, MAX_REGIONS, MAX_RUN_MS], [25, 200, 3, 600000]);
 });
 
 test('clampInterval', () => {
-  assert.strictEqual(clampInterval('50'), 150);
+  assert.strictEqual(clampInterval('10'), 25);
   assert.strictEqual(clampInterval(''), 200);
   assert.strictEqual(clampInterval('abc'), 200);
-  assert.strictEqual(clampInterval(9999), 5000);
+  assert.strictEqual(clampInterval(9999), 9999);
   assert.strictEqual(clampInterval('175'), 175);
 });
 

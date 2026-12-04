@@ -46,10 +46,13 @@ test('clicks are real (trusted) and the error popup got dismissed', async () => 
   assert.strictEqual(await inPane(page, 0, 'window.__untrusted'), 0);
 });
 
-test('ms box clamps to the 150 ms floor', async () => {
-  await page.fill('#assist-ms', '50');
+test('ms box clamps to the 25 ms floor, with no upper limit', async () => {
+  await page.fill('#assist-ms', '10');
   await page.focus('#url');
-  assert.strictEqual(await page.inputValue('#assist-ms'), '150');
+  assert.strictEqual(await page.inputValue('#assist-ms'), '25');
+  await page.fill('#assist-ms', '60000');
+  await page.focus('#url');
+  assert.strictEqual(await page.inputValue('#assist-ms'), '60000');
   await page.fill('#assist-ms', '');
   await page.focus('#url');
   assert.strictEqual(await page.inputValue('#assist-ms'), '200');

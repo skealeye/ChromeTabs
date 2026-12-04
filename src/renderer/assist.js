@@ -1,8 +1,8 @@
 /* global CTLib */
 // Click assist: repeatedly clicks user-drawn regions in ONE session at a human pace
-// (>= 150 ms), for people who can't click over and over. It stops when the page moves on.
+// (>= 25 ms), for people who can't click over and over. It stops when the page moves on.
 (() => {
-  const { clampInterval, nextDelay, randomPoint, isThrough, MAX_REGIONS, MAX_RUN_MS, MIN_MS } = CTLib;
+  const { clampInterval, nextDelay, randomPoint, isThrough, MAX_REGIONS, MAX_RUN_MS } = CTLib;
   const CT = window.CT;
   const $ = (id) => document.getElementById(id);
   const toggle = $('assist-toggle');
@@ -187,7 +187,8 @@
     pane.webview.addEventListener('did-navigate', onNav);
     pane.webview.addEventListener('did-navigate-in-page', onNav);
     window.app.setAssisting(true);
-    timer = setTimeout(tick, Math.max(0, MIN_MS - (Date.now() - lastClickAt)));
+    // Restarting never clicks sooner than the chosen interval after the last click.
+    timer = setTimeout(tick, Math.max(0, clampInterval(msBox.value) - (Date.now() - lastClickAt)));
     refresh();
   }
 

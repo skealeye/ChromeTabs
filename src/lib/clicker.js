@@ -1,6 +1,7 @@
 (function (root) {
-  const MIN_MS = 150;
-  const MAX_MS = 5000;
+  const MIN_MS = 25;
+  // No real upper limit; this only keeps setTimeout from overflowing (~24 days).
+  const MAX_MS = 2147483647;
   const DEFAULT_MS = 200;
   const MAX_REGIONS = 3;
   const MAX_RUN_MS = 600000;

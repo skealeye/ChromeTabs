@@ -53,7 +53,7 @@ For people who can't click over and over. It clicks for you, at a human pace, in
 
 1. Go to the session (Tabs view is easiest) and press **✚ Region** (F3). Drag a box over the button.
    Draw up to 3 regions, for example "Add to cart" plus where an error popup's OK button appears.
-2. Set the time between clicks in the **ms** box (150–5000).
+2. Set the time between clicks in the **ms** box (25 or more).
 3. Press **▶ Auto-click** (F4). Clicks cycle through your regions at a random spot inside each one.
 4. It stops on its own when the session moves to a new page. The session turns green, dings, and
    comes to the front so you can check out. It also stops on F4, Esc, ■ Stop, Close all, or after the time limit.
@@ -75,7 +75,7 @@ running and the changes apply within a second. Changing the ms box saves back to
 
 | Setting | Range | Meaning |
 |---------|-------|---------|
-| `clickIntervalMs` | 150–5000 | Time between clicks |
+| `clickIntervalMs` | 25 or more | Time between clicks |
 | `jitterPercent` | 0–50 | Random extra time added to each gap (never faster than `clickIntervalMs`) |
 | `maxRunMinutes` | 1–60 | Safety stop |
 
