@@ -109,3 +109,7 @@ input:focus { outline: none; border-color: var(--accent); }
 #assist-toggle { width: 7.5em; text-align: center; }
 #assist-status { width: 300px; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ms { white-space: nowrap; }
+
+/* Support button: quiet until hovered. */
+#kofi { color: var(--dim); }
+#kofi:hover { color: #fff; background: #ff5e5b; border-color: #ff5e5b; }

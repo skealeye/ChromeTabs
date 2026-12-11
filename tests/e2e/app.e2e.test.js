@@ -13,7 +13,7 @@ after(async () => {
 });
 
 test('title shows version', async () => {
-  assert.strictEqual(await page.title(), 'ChromeTabs v0.2.8');
+  assert.strictEqual(await page.title(), 'ChromeTabs v0.2.9');
 });
 
 test('bad input shows error and opens nothing', async () => {
@@ -94,4 +94,25 @@ test('maximize from grid, then restore returns to the grid on that page', async 
   assert.strictEqual(await page.evaluate(() => window.CT.view()), 'grid');
   assert.strictEqual(await page.evaluate(() => window.CT.currentPage()), 1);
   assert.ok(await page.evaluate(() => window.CT.panes[26].el.classList.contains('shown')));
+});
+
+test('Ko-fi button opens the support page in the default browser, not a session', async () => {
+  await app.evaluate(({ shell }) => {
+    global.__opened = [];
+    shell.openExternal = async (u) => { global.__opened.push(u); };
+  });
+  const before = await page.evaluate(() => window.CT.panes.length);
+  // Fully on screen in the one-row top bar (which hides overflow).
+  const fits = await page.evaluate(() => {
+    const k = document.getElementById('kofi').getBoundingClientRect();
+    const bar = document.getElementById('bar').getBoundingClientRect();
+    return k.width > 0 && k.right <= bar.right && k.bottom <= bar.bottom;
+  });
+  assert.ok(fits, 'Ko-fi button visible in the top bar');
+  await page.click('#kofi');
+  const end = Date.now() + 3000;
+  let opened = [];
+  while (Date.now() < end && !opened.length) { opened = await app.evaluate(() => global.__opened); await new Promise((r) => setTimeout(r, 50)); }
+  assert.deepStrictEqual(opened, ['https://ko-fi.com/seankealey']);
+  assert.strictEqual(await page.evaluate(() => window.CT.panes.length), before);
 });

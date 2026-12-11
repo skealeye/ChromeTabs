@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld('app', {
   userAgent: info.userAgent,
   panePreload: info.panePreload,
   flash: () => ipcRenderer.send('flash-frame'),
+  openKofi: () => ipcRenderer.send('open-kofi'),
   setAssisting: (on) => ipcRenderer.send('assist-state', Boolean(on)),
   dropPartition: (p) => ipcRenderer.send('drop-partition', p),
   getSettings: () => ipcRenderer.sendSync('get-settings'),

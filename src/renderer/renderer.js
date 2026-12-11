@@ -310,6 +310,7 @@ Continue?`)) return null;
   $('count').addEventListener('keydown', (e) => { if (e.key === 'Enter') openAll(); });
   $('reload-all').addEventListener('click', reloadAll);
   $('close-all').addEventListener('click', closeAll);
+  $('kofi').addEventListener('click', () => window.app.openKofi());
   $('view-grid').addEventListener('click', () => setView('grid'));
   $('view-tabs').addEventListener('click', () => setView('tabs'));
   $('prev').addEventListener('click', () => setPage(page - 1));

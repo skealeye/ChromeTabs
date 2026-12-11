@@ -1,5 +1,7 @@
 # ChromeTabs
 
+[![Support on Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/seankealey)
+
 Opens many browser sessions of one web address inside a single window. Each session has its own
 cookies, logins and storage, so a site sees them as separate visitors. Sessions are temporary and
 disappear when you close the app.
@@ -106,6 +108,11 @@ The app alerts you to captchas; it never solves them.
 npm test       # unit tests
 npm run e2e    # launches the real app against local test pages
 ```
+
+## Support
+
+ChromeTabs is free. If it makes your day a little better, you can
+[buy me a coffee on Ko-fi](https://ko-fi.com/seankealey). ♥ The **♥ Ko-fi** button in the app's top bar opens the same page.
 
 ## License
 

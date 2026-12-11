@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu, session } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, session, shell } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
@@ -138,6 +138,9 @@ ipcMain.handle('challenge-height', async (e, src) => {
   } catch { return null; } // frame navigated or went away
 });
 ipcMain.on('assist-state', (_e, on) => { assisting = Boolean(on); });
+// The Ko-fi button: open the fixed support page in the user's own browser (never a session).
+const KOFI_URL = 'https://ko-fi.com/seankealey';
+ipcMain.on('open-kofi', () => { shell.openExternal(KOFI_URL); });
 ipcMain.on('flash-frame', () => {
   if (win && !win.isFocused()) win.flashFrame(true);
 });
