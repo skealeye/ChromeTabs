@@ -35,6 +35,8 @@ async function launchApp(env = {}) {
 async function openPanes(page, url, count) {
   await page.fill('#url', url);
   await page.fill('#count', String(count));
+  // Sessions already open: accept the "this replaces them" confirm.
+  if (await page.evaluate(() => window.CT.panes.length)) page.once('dialog', (d) => d.accept());
   await page.click('#open');
   await page.waitForFunction((n) => window.CT.panes.length === n && window.CT.panes.every((p) => p.ready), count, { timeout: 60000 });
 }

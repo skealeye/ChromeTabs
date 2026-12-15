@@ -1,8 +1,9 @@
-const { app, BrowserWindow, ipcMain, Menu, session, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, session, shell, webContents } = require('electron');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs');
 const { normalizeSettings, DEFAULT_SETTINGS } = require('./lib/settings');
+const { openInChrome } = require('./lib/chrome-handoff');
 
 // Look like plain Chrome: drop the Electron and app tokens from the UA.
 const CLEAN_UA = app.userAgentFallback
@@ -160,6 +161,15 @@ ipcMain.on('assist-state', (_e, on) => { assisting = Boolean(on); });
 // The Ko-fi button: open the fixed support page in the user's own browser (never a session).
 const KOFI_URL = 'https://ko-fi.com/seankealey';
 ipcMain.on('open-kofi', () => { shell.openExternal(KOFI_URL); });
+// "Open in Chrome" on a session's header: copy that session's cookies and storage
+// into a new Chrome window with a temporary profile. Only for this window's sessions.
+ipcMain.handle('open-in-chrome', async (e, id) => {
+  const wc = webContents.fromId(Number(id));
+  if (!win || e.sender !== win.webContents || !wc || wc.getType() !== 'webview' || wc.hostWebContents !== win.webContents) {
+    return { error: 'not a session of this window' };
+  }
+  try { return { ok: true, ...(await openInChrome(wc)) }; } catch (err) { return { error: err.message }; }
+});
 ipcMain.on('flash-frame', () => {
   if (win && !win.isFocused()) win.flashFrame(true);
 });

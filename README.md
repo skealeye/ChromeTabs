@@ -30,11 +30,18 @@ npm start
 ```
 
 Enter an address and how many sessions you want, then press **Open**. Pressing Open again
-replaces the current set with fresh sessions. To keep the ones you have and add more, press **+ Add**
+replaces the current set with fresh sessions, after asking you to confirm. To keep the ones you have and add more, press **+ Add**
 instead: with 20 open and 20 in the box, Add gives you 40. Going over 100 sessions asks you to confirm first.
 
 To send one session somewhere else, click the address in its header, type a new one and press Enter
 (Esc cancels). Only that session moves.
+
+To continue one session in your own Google Chrome, press **↗** in its header. It opens a new
+Chrome window with a temporary profile and copies that session's cookies and site storage, so
+sign-ins and most queue passes come along; the session in ChromeTabs stays open. Some sites'
+bot protection ties cookies to the browser that made them and may ask you to sign in or queue
+again. While that Chrome window is open, other programs on your PC can control it through
+Chrome's local debugging port; close it when you're done. Temporary profiles are deleted after a day.
 
 To close one session, press its **×**, middle-click its number in the Tabs strip, or press Ctrl+W.
 **Close all** closes everything.

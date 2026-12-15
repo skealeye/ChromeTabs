@@ -39,9 +39,11 @@
     urlText.title = 'Click to type an address for this session, then Enter (Esc cancels)';
     const max = el('button', 'icon max', '⤢');
     max.title = 'Maximize';
+    const chrome = el('button', 'icon chrome', '↗');
+    chrome.title = 'Open this session in Chrome (copies its cookies and sign-in)';
     const close = el('button', 'icon close', '×');
     close.title = 'Close this session (Ctrl+W)';
-    head.append(num, back, reload, urlText, max, close);
+    head.append(num, back, reload, urlText, chrome, max, close);
 
     const webview = document.createElement('webview');
     webview.setAttribute('partition', partition);
@@ -75,6 +77,19 @@
     // Panes can be closed, so look the index up each time rather than capturing it.
     max.addEventListener('click', () => { setView(view === 'tabs' ? 'grid' : 'tabs'); selectPane(panes.indexOf(pane)); });
     close.addEventListener('click', (e) => { e.stopPropagation(); closePane(pane); });
+    chrome.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      if (chrome.disabled) return;
+      chrome.disabled = true;
+      chrome.textContent = '…';
+      const r = await window.app.openInChrome(webview.getWebContentsId());
+      pane.lastHandoff = r;
+      chrome.disabled = false;
+      chrome.textContent = r && r.ok ? '✓' : '!';
+      chrome.classList.toggle('bad', !(r && r.ok));
+      chrome.title = r && r.ok ? 'Opened in Chrome. Click to open again.' : `Could not open in Chrome: ${r && r.error}`;
+      setTimeout(() => { chrome.textContent = '↗'; chrome.classList.remove('bad'); }, r && r.ok ? 2000 : 6000);
+    });
     head.addEventListener('mousedown', (e) => {
       if (e.target === close || !panes.includes(pane)) return;
       current = panes.indexOf(pane); markCurrent(); if (window.CT.onSelect) window.CT.onSelect(pane);
@@ -90,7 +105,7 @@
   }
 
   // Reads the URL and count boxes; returns null (after showing why) if they won't do.
-  function readForm(keep) {
+  function readForm(keep, replacing = 0) {
     const url = normalizeUrl($('url').value);
     if (!url) { $('error').hidden = false; return null; }
     $('error').hidden = true;
@@ -98,6 +113,13 @@
     const count = clampCount($('count').value);
     $('count').value = String(count);
     const total = keep + count;
+    if (replacing && !confirm(
+      `${replacing} session${replacing === 1 ? ' is' : 's are'} already open.
+
+Open closes ${replacing === 1 ? 'it' : 'them'}, including any sign-ins and queue spots, and starts ${count} new one${count === 1 ? '' : 's'}. ` +
+      `To keep them and add more, use + Add instead.
+
+Close them and open new sessions?`)) return null;
     if (total > WARN_COUNT && !confirm(
       `This will make ${total} sessions.
 
@@ -120,7 +142,7 @@ Continue?`)) return null;
 
   // Open replaces the current set with fresh sessions.
   function openAll() {
-    const f = readForm(0);
+    const f = readForm(0, panes.length);
     if (!f) return;
     closeAll();
     openId += 1;

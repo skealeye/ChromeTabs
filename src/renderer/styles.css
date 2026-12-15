@@ -60,6 +60,7 @@ input:focus { outline: none; border-color: var(--accent); }
   background: transparent; border-color: transparent; }
 .pane-head .icon:hover { border-color: var(--line); }
 .pane-head .icon.close:hover { background: var(--alert); color: #fff; }
+.pane-head .icon.chrome.bad { background: var(--alert); color: #fff; }
 .pane-head .url { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   color: var(--dim); font-size: 11px; font-family: inherit; height: 18px; padding: 0 4px;
   background: transparent; border: 1px solid transparent; border-radius: 3px; outline: none; }

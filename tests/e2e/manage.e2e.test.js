@@ -1,11 +1,14 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
 const { startServer, launchApp, openPanes, inPane } = require('./helpers');
 
 let srv, app, page;
 before(async () => {
   srv = await startServer();
-  ({ app, page } = await launchApp());
+  // Open in Chrome runs Chrome headless here, so no window pops up during tests.
+  ({ app, page } = await launchApp({ CHROMETABS_CHROME_ARGS: '--headless=new' }));
 });
 after(async () => {
   await app?.close();
@@ -119,6 +122,61 @@ test('arrows still switch sessions while focus is inside a frame, like a captcha
   await key('Left');
   await new Promise((r) => setTimeout(r, 400));
   assert.strictEqual(await cur(), 2);  await page.click('#view-grid');
+});
+
+test('Open asks before replacing sessions that are already open', async () => {
+  await openPanes(page, `${srv.base}/session.html`, 2);
+  const before = await page.evaluate(() => window.CT.panes.map((p) => p.partition));
+  let message = '';
+  page.once('dialog', (d) => { message = d.message(); d.dismiss(); });
+  await page.fill('#count', '3');
+  await page.click('#open');
+  assert.match(message, /2 sessions are already open/);
+  assert.deepStrictEqual(await page.evaluate(() => window.CT.panes.map((p) => p.partition)), before, 'cancel keeps them');
+
+  page.once('dialog', (d) => d.accept());
+  await page.click('#open');
+  await page.waitForFunction(() => window.CT.panes.length === 3, null, { timeout: 30000 });
+  const after = await page.evaluate(() => window.CT.panes.map((p) => p.partition));
+  assert.ok(after.every((p) => !before.includes(p)), 'accept replaces them');
+});
+
+const { findChrome } = require('../../src/lib/chrome-handoff');
+test('Open in Chrome copies the session cookies and storage into a new Chrome', { skip: !findChrome() && 'Chrome not installed' }, async () => {
+  await openPanes(page, `${srv.base}/session.html`, 2);
+  await inPane(page, 1, "document.cookie = 'ct_test=hello; path=/'; localStorage.setItem('ct_ls', 'kept'); true");
+  // Headless, so no window pops up during tests.
+  const r = await page.evaluate(async () => {
+    const btn = window.CT.panes[1].el.querySelector('.icon.chrome');
+    btn.click();
+    const end = Date.now() + 40000;
+    while (!window.CT.panes[1].lastHandoff && Date.now() < end) await new Promise((res) => setTimeout(res, 100));
+    return window.CT.panes[1].lastHandoff;
+  });
+  assert.ok(r && r.ok, JSON.stringify(r));
+  const [port, wsPath] = fs.readFileSync(path.join(r.userDataDir, 'DevToolsActivePort'), 'utf8').trim().split('\n');
+  const ws = new WebSocket(`ws://127.0.0.1:${port.trim()}${wsPath.trim()}`);
+  await new Promise((res) => ws.addEventListener('open', res));
+  let id = 0;
+  const send = (method, params = {}, sessionId) => new Promise((res) => {
+    const my = ++id;
+    const onMsg = (m) => { const d = JSON.parse(m.data); if (d.id === my) { ws.removeEventListener('message', onMsg); res(d.result); } };
+    ws.addEventListener('message', onMsg);
+    ws.send(JSON.stringify({ id: my, method, params, ...(sessionId ? { sessionId } : {}) }));
+  });
+  try {
+    const { cookies } = await send('Storage.getCookies');
+    assert.ok(cookies.some((c) => c.name === 'ct_test' && c.value === 'hello'), 'cookie copied');
+    const { targetInfos } = await send('Target.getTargets');
+    const t = targetInfos.find((x) => x.type === 'page');
+    assert.ok(t.url.includes('session.html'), t.url);
+    const { sessionId } = await send('Target.attachToTarget', { targetId: t.targetId, flatten: true });
+    const v = await send('Runtime.evaluate', { expression: "localStorage.getItem('ct_ls')", returnByValue: true }, sessionId);
+    assert.strictEqual(v.result.value, 'kept');
+  } finally {
+    await send('Browser.close').catch(() => {});
+    ws.close();
+  }
 });
 
 test('typing an address in one session header sends only that session there', async () => {
