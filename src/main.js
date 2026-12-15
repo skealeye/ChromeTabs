@@ -30,6 +30,7 @@ function paneHotkey(input) {
   if (input.control && !input.shift && !input.alt && k.toLowerCase() === 'w') return 'ctrl+w';
   if (input.control && k === 'Tab') return input.shift ? 'ctrl+shift+tab' : 'ctrl+tab';
   if (k === 'F2') return 'f2';
+  if (k === 'F12') return 'f12';
   if ((k === 'F3' || k === 'F4') && input.isAutoRepeat) return 'repeat';
   if (k === 'F3') return 'f3';
   if (k === 'F4') return 'f4';

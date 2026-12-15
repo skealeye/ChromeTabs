@@ -286,6 +286,8 @@ Continue?`)) return null;
     if (key === 'ctrl+shift+tab') return selectPane((current - 1 + panes.length) % panes.length);
     if (key === 'f2' && window.CT.onF2) return window.CT.onF2();
     if (key === 'ctrl+w') return closePane(panes[current]);
+    // Developer tools for the current session, in their own window (to read page errors).
+    if (key === 'f12') return panes[current] && panes[current].webview.openDevTools();
     if (window.CT.onKey) return window.CT.onKey(key);
   }
 
@@ -338,6 +340,7 @@ Continue?`)) return null;
     else if (e.ctrlKey && !e.shiftKey && e.key.toLowerCase() === 'w') key = 'ctrl+w';
     else if (e.ctrlKey && e.key === 'Tab') key = e.shiftKey ? 'ctrl+shift+tab' : 'ctrl+tab';
     else if (e.key === 'F2') key = 'f2';
+    else if (e.key === 'F12') key = 'f12';
     else if (e.key === 'F3') key = 'f3';
     else if (e.key === 'F4') key = 'f4';
     else if (e.key === 'Escape') key = 'escape';

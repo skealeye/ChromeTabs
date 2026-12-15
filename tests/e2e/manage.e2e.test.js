@@ -117,3 +117,13 @@ test('typing an address in one session header sends only that session there', as
   assert.ok((await box.inputValue()).includes('next.html'));
   assert.ok(await page.evaluate(() => window.CT.panes[1].webview.getURL().includes('next.html')));
 });
+
+test('F12 opens developer tools for the current session only', async () => {
+  await openPanes(page, `${srv.base}/session.html`, 3);
+  await page.click('#view-tabs');
+  await page.evaluate(() => window.CT.selectPane(1));
+  await page.evaluate(() => window.CT.panes[1].webview.sendInputEvent({ type: 'keyDown', keyCode: 'F12' }));
+  await page.waitForFunction(() => window.CT.panes[1].webview.isDevToolsOpened(), null, { timeout: 5000 });
+  assert.ok(!(await page.evaluate(() => window.CT.panes[0].webview.isDevToolsOpened())));
+  await page.evaluate(() => window.CT.panes[1].webview.closeDevTools());
+});

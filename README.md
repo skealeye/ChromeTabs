@@ -51,6 +51,7 @@ To close one session, press its **×**, middle-click its number in the Tabs stri
 | → / ← | Next / previous session in Tabs view, wrapping around (not while typing in a field) |
 | PgDn / PgUp | Next / previous grid page (when the top bar has focus) |
 | Ctrl+W | Close the current session |
+| F12 | Developer tools for the current session (to see a page's errors) |
 | F2 | Jump to the next captcha, then the next session that got through |
 | F3 | Draw a click region |
 | F4 | Start / stop auto-click |
