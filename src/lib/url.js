@@ -1,5 +1,5 @@
 (function (root) {
-  const DEFAULT_COUNT = 20;
+  const DEFAULT_COUNT = 5;
   const MIN_COUNT = 1;
   const WARN_COUNT = 100; // above this, ask before opening (each pane ~100-200 MB RAM)
 

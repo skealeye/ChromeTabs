@@ -13,7 +13,7 @@ after(async () => {
 });
 
 test('title shows version', async () => {
-  assert.strictEqual(await page.title(), 'ChromeTabs v0.2.15');
+  assert.strictEqual(await page.title(), 'ChromeTabs v0.2.16');
 });
 
 test('bad input shows error and opens nothing', async () => {
