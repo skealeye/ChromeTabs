@@ -10,3 +10,4 @@ __pycache__/
 .env
 settings.json
 docs/superpowers/
+!docs/images/*.png

@@ -6,6 +6,8 @@ Opens many browser sessions of one web address inside a single window. Each sess
 cookies, logins and storage, so a site sees them as separate visitors. Sessions are temporary and
 disappear when you close the app.
 
+![ChromeTabs showing six separate Wikipedia sessions in Grid view](docs/images/screenshot.png)
+
 ## Requirements
 
 - Windows 10 or 11 (the launcher is a `.bat`; the app itself is Electron and may run elsewhere, untested)
