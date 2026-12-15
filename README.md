@@ -6,7 +6,7 @@ Opens many browser sessions of one web address inside a single window. Each sess
 cookies, logins and storage, so a site sees them as separate visitors. Sessions are temporary and
 disappear when you close the app.
 
-![ChromeTabs showing 15 separate Costco sessions in Grid view](docs/images/screenshot.png)
+![ChromeTabs showing 25 separate Costco sessions in Grid view](docs/images/screenshot.png)
 
 ## Requirements
 
