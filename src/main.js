@@ -89,9 +89,27 @@ app.on('web-contents-created', (_e, contents) => {
     if (key && win) {
       event.preventDefault();
       win.webContents.send('hotkey', key);
+      return;
+    }
+    // Left/Right while focus is inside a frame in the page, such as a captcha challenge.
+    // The pane preload only sees keys in the top page, so check here, unless the
+    // person is typing in a field inside that frame.
+    if (input.type === 'keyDown' && (input.key === 'ArrowLeft' || input.key === 'ArrowRight')
+        && !input.control && !input.alt && !input.meta && !input.shift && win) {
+      const frame = contents.focusedFrame;
+      if (!frame || !frame.parent) return; // top page: pane-preload.js handles it
+      const hotkey = input.key === 'ArrowRight' ? 'arrow-right' : 'arrow-left';
+      frame.executeJavaScript(FRAME_EDITABLE_JS)
+        .then((editable) => { if (!editable && win && !win.isDestroyed()) win.webContents.send('hotkey', hotkey); })
+        .catch(() => {});
     }
   });
 });
+
+const FRAME_EDITABLE_JS = `(() => {
+  const el = document.activeElement;
+  return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
+})()`;
 
 // settings.json lives next to ChromeTabs.bat. Edits are picked up while the app runs.
 const SETTINGS_PATH = process.env.CHROMETABS_SETTINGS || path.join(__dirname, '..', 'settings.json');

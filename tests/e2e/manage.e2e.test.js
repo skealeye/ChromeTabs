@@ -97,6 +97,30 @@ test('in Tabs view, Left/Right arrows step through sessions with wrap-around', a
   assert.strictEqual(await cur(), 0);
 });
 
+test('arrows still switch sessions while focus is inside a frame, like a captcha', async () => {
+  await openPanes(page, `${srv.base}/iframe.html`, 3);
+  await page.click('#view-tabs');
+  await page.evaluate(() => window.CT.selectPane(1));
+  const key = (k) => page.evaluate(([k]) => {
+    const wv = window.CT.panes[window.CT.currentPane()].webview;
+    wv.sendInputEvent({ type: 'keyDown', keyCode: k });
+    wv.sendInputEvent({ type: 'keyUp', keyCode: k });
+  }, [k]);
+  const cur = () => page.evaluate(() => window.CT.currentPane());
+  const focusInFrame = (i, id) => inPane(page, i,
+    `(() => { const f = document.getElementById('f'); f.focus(); f.contentDocument.getElementById('${id}').focus(); return document.activeElement === f; })()`);
+
+  assert.ok(await focusInFrame(1, 'b'));
+  await key('Right');
+  await page.waitForFunction(() => window.CT.currentPane() === 2, null, { timeout: 3000 });
+
+  // Typing in a field inside the frame keeps its arrows.
+  assert.ok(await focusInFrame(2, 't'));
+  await key('Left');
+  await new Promise((r) => setTimeout(r, 400));
+  assert.strictEqual(await cur(), 2);  await page.click('#view-grid');
+});
+
 test('typing an address in one session header sends only that session there', async () => {
   await openPanes(page, `${srv.base}/session.html`, 3);
   const box = page.locator('.pane').nth(1).locator('input.url');

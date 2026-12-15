@@ -287,6 +287,8 @@ Continue?`)) return null;
     if (key === 'f2' && window.CT.onF2) return window.CT.onF2();
     if (key === 'ctrl+w') return closePane(panes[current]);
     // Developer tools for the current session, in their own window (to read page errors).
+    if (key === 'arrow-right') return stepTab(1);
+    if (key === 'arrow-left') return stepTab(-1);
     if (key === 'f12') return panes[current] && panes[current].webview.openDevTools();
     if (window.CT.onKey) return window.CT.onKey(key);
   }
