@@ -19,6 +19,16 @@ if not exist "node_modules\electron\dist\electron.exe" (
   echo First run: installing dependencies, this takes a minute or two...
   call npm install || goto :fail
 )
+rem npm can report "up to date" while Electron's binary is still missing (e.g. an earlier install
+rem was interrupted during Electron's download), so fetch the binary directly if needed.
+if not exist "node_modules\electron\dist\electron.exe" (
+  echo Downloading Electron...
+  node "node_modules\electron\install.js" || goto :fail
+)
+if not exist "node_modules\electron\dist\electron.exe" (
+  echo Electron could not be downloaded. Check your internet connection and run ChromeTabs.bat again.
+  goto :fail
+)
 start "" "node_modules\electron\dist\electron.exe" .
 exit /b 0
 
